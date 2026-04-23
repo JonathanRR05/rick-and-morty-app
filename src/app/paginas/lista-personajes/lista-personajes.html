@@ -1,0 +1,36 @@
+<div class="contenedor">
+  <app-encabezado />
+
+  <div class="barra-superior">
+    <app-buscador (cambioBusqueda)="buscarPersonajes($event)" />
+  </div>
+
+  @if (store.cargando()) {
+    <p class="estado">Cargando personajes...</p>
+  }
+
+  @if (store.error()) {
+    <p class="estado error">{{ store.error() }}</p>
+  }
+
+  @if (!store.cargando() && store.personajes().length > 0) {
+    <div
+      class="grid"
+      [class.con-busqueda]="store.textoBusqueda().length > 0">
+      @for (personaje of store.personajes(); track personaje.id) {
+        <app-tarjeta-personaje
+          [personaje]="personaje"
+          (abrirDetalle)="abrirDetalleDelPersonaje($event)"
+        />
+      }
+    </div>
+
+    @if (store.totalPaginas() > 1) {
+      <app-paginacion
+        [paginaActual]="store.paginaActual()"
+        [totalPaginas]="store.totalPaginas()"
+        (cambioPagina)="cambiarDePagina($event)"
+      />
+    }
+  }
+</div>

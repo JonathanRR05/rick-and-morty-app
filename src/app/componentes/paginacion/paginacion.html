@@ -1,0 +1,32 @@
+<nav class="paginacion" aria-label="Paginación de personajes">
+  <button
+    class="boton flecha"
+    (click)="paginaAnterior()"
+    [disabled]="deshabilitarAnterior()"
+    aria-label="Página anterior">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+
+  @for (pagina of paginasVisibles(); track $index) {
+    @if (pagina === null) {
+      <span class="puntos">...</span>
+    } @else {
+      <button
+        class="boton numero"
+        [class.activo]="pagina === paginaActual()"
+        (click)="irAPagina(pagina)"
+        [attr.aria-label]="'Ir a página ' + pagina"
+        [attr.aria-current]="pagina === paginaActual() ? 'page' : null">
+        {{ pagina }}
+      </button>
+    }
+  }
+
+  <button
+    class="boton flecha"
+    (click)="paginaSiguiente()"
+    [disabled]="deshabilitarSiguiente()"
+    aria-label="Página siguiente">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</nav>

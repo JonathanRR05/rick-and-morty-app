@@ -1,0 +1,37 @@
+<div class="modal">
+  <button
+    class="boton-cerrar"
+    (click)="cerrar()"
+    aria-label="Cerrar modal">
+    CERRAR
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <div class="contenedor-imagen">
+    <img [src]="personaje.image" [alt]="personaje.name" />
+  </div>
+
+  <h2 class="nombre">{{ personaje.name }}</h2>
+
+  <div class="detalles">
+    <span class="pill pill-estado">
+      <strong>Estado:</strong> {{ personaje.status }}
+    </span>
+
+    <span class="pill pill-genero">
+      <strong>Género:</strong> {{ personaje.gender }}
+    </span>
+
+    <span class="pill pill-especie">
+      <strong>Especie:</strong> {{ personaje.species }}
+    </span>
+
+    <span class="pill pill-origen">
+      <strong>Origen:</strong> {{ personaje.origin.name }}
+    </span>
+
+    <span class="pill pill-ubicacion">
+      <strong>Ubicación:</strong> {{ personaje.location.name }}
+    </span>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<mat-card class="tarjeta" (click)="alHacerClickEnTarjeta()">
+  <div class="contenedor-imagen">
+    <img [src]="personaje().image" [alt]="personaje().name" />
+  </div>
+
+  <div class="pie">
+    <span class="nombre">{{ personaje().name }}</span>
+
+    <button
+      mat-icon-button
+      class="boton-favorito"
+      [class.activo]="esFavorito()"
+      (click)="alHacerClickEnFavorito($event)"
+      [attr.aria-label]="esFavorito() ? 'Quitar de favoritos' : 'Agregar a favoritos'">
+      <mat-icon>{{ esFavorito() ? 'star' : 'star_border' }}</mat-icon>
+    </button>
+  </div>
+</mat-card>

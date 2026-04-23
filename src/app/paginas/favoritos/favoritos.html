@@ -1,0 +1,27 @@
+<div class="contenedor">
+  <app-encabezado [mostrarVolver]="true" />
+
+  @if (store.favoritos().length === 0) {
+    <div class="mensaje-vacio">
+      <p>Aún no tienes personajes favoritos</p>
+      <p class="subtexto">Regresa a la lista principal y marca algunos con la estrella ⭐</p>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (personaje of favoritosDePagina(); track personaje.id) {
+        <app-tarjeta-personaje
+          [personaje]="personaje"
+          (abrirDetalle)="abrirDetalleDelPersonaje($event)"
+        />
+      }
+    </div>
+
+    @if (totalPaginas() > 1) {
+      <app-paginacion
+        [paginaActual]="paginaActual()"
+        [totalPaginas]="totalPaginas()"
+        (cambioPagina)="cambiarDePagina($event)"
+      />
+    }
+  }
+</div>
