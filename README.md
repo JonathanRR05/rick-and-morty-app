@@ -1,59 +1,138 @@
-# RickAndMortyApp
+#  Rick and Morty - Base de datos de personajes
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.22.
+Aplicación web desarrollada con **Angular 20** que consume la [Rick and Morty API](https://rickandmortyapi.com/) para mostrar, buscar y gestionar favoritos de personajes.
 
-## Development server
+Prueba técnica frontend para **Singular**.
 
-To start a local development server, run:
+##  Demo en vivo
+
+🔗 **[https://rick-morty-jonathan-reyes-rea.netlify.app](https://rick-morty-jonathan-reyes-rea.netlify.app)**
+
+## ✨ Funcionalidades
+
+### Obligatorias 
+- Consumo de la Rick and Morty API
+- Lista con los primeros 20 personajes
+- Modal con información detallada de cada personaje
+- Agregar/eliminar personajes de favoritos
+- Sección aparte con lista de favoritos
+- Modal de detalles también en favoritos
+- Eliminar personajes de la lista de favoritos
+
+### Deseables 
+- **Paginación** con navegación entre las 42 páginas disponibles (826 personajes)
+- **Buscador en tiempo real** con debounce de 300ms (filtra mediante el endpoint de la API)
+- **Arquitectura modular** basada en componentes reutilizables
+- **Estado global** con Signals de Angular 20
+- **Pruebas unitarias** con Karma + Jasmine (37 tests)
+
+### Extras 
+- **Persistencia de favoritos** en `localStorage` mediante `effect()` de Signals
+- **Lazy loading** de rutas
+- **Control Flow moderno** (`@if`, `@for`, `@else`) de Angular 17+
+- **Signal Inputs/Outputs** (`input.required()`, `output()`)
+- Paginación local en la vista de favoritos (sin peticiones HTTP innecesarias)
+- Diseño responsive (mobile, tablet, desktop)
+- Accesibilidad con `aria-label` y `aria-current`
+
+##  Stack técnico
+
+- **Framework:** Angular 20.3.x
+- **Estilos:** Angular Material + SCSS
+- **Estado:** Signals (API nativa de Angular, sin librerías externas)
+- **HTTP:** `HttpClient` + RxJS
+- **Testing:** Karma + Jasmine
+- **Arquitectura:** Standalone components (sin NgModules)
+- **Deploy:** Netlify
+
+##  Estructura del proyecto
+
+src/app/
+├── nucleo/                    # Lógica central
+│   ├── modelos/               # Interfaces TypeScript
+│   │   ├── personaje.model.ts
+│   │   └── respuesta-api.model.ts
+│   └── servicios/
+│       ├── personajes.ts          # Servicio HTTP
+│       └── personajes-store.ts    # Store global con Signals
+│
+├── componentes/               # Componentes reutilizables
+│   ├── tarjeta-personaje/
+│   ├── modal-detalle/
+│   ├── buscador/
+│   ├── paginacion/
+│   └── encabezado/
+│
+├── paginas/                   # Vistas principales
+│   ├── lista-personajes/      # Ruta /
+│   └── favoritos/             # Ruta /favoritos
+│
+├── app.config.ts
+├── app.routes.ts
+└── app.ts
+
+##  Cómo correr el proyecto
+
+### Requisitos previos
+- Node.js 18+
+- npm 9+
+- Angular CLI 20+
+
+### Instalación
 
 ```bash
-ng serve
+# Clonar el repositorio
+git clone https://github.com/JonathanRR05/rick-and-morty-app.git
+cd rick-and-morty-app
+
+# Instalar dependencias
+npm install
+
+# Correr en modo desarrollo
+ng serve -o
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación estará disponible en `http://localhost:4200`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Correr las pruebas
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+Se abrirá Karma en el navegador con los 37 tests. Todos deben pasar en verde ✅.
 
-For end-to-end (e2e) testing, run:
+### Build de producción
 
 ```bash
-ng e2e
+ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Los archivos compilados se generan en `dist/rick-and-morty-app/`.
 
-## Additional Resources
+##  Decisiones técnicas
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### ¿Por qué Signals y no NgRx?
+Para una app de este tamaño, Signals ofrece:
+- Menor boilerplate
+- API nativa de Angular, sin dependencias externas
+- Reactividad granular y eficiente
+- `effect()` permite sincronizar con `localStorage` de forma declarativa
+
+### ¿Por qué búsqueda con debounce?
+Sin debounce, escribir "Rick" haría 4 peticiones HTTP (una por cada letra). Con `debounceTime(300)`, solo se hace 1 petición tras 300ms de inactividad, reduciendo carga en la API y mejorando la UX.
+
+### ¿Por qué paginación local en favoritos?
+Los favoritos están en memoria (y en `localStorage`). Paginar localmente evita peticiones HTTP innecesarias y es instantáneo.
+
+### ¿Por qué lazy loading?
+Cada ruta carga su componente sólo cuando se visita. Mejora el tiempo de carga inicial y el bundle splitting.
+
+## Autor
+
+**Jonathan Reyes Rea**
+- GitHub: [@JonathanRR05](https://github.com/JonathanRR05)
+
+---
+
+*Prueba técnica frontend - Singular | 2026*
